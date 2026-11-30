@@ -1,5 +1,10 @@
 # CLDF Numeralbank Analysed
 
+**NOTE:** This dataset is a preliminary release and will be revised before the
+final version is published.  During this pre-release, we ask that you contact
+Russell Gray ([russell_gray@eva.mpg.de](mailto:russell_gray@eva.mpg.de)) before
+using, analyzing, redistributing, or publishing results based on these data.
+
 [![CLDF validation](https://github.com/numeralbank/numeralbank-analysed/workflows/CLDF-validation/badge.svg)](https://github.com/numeralbank/numeralbank-analysed/actions?query=workflow%3ACLDF-validation)
 
 ## How to cite
