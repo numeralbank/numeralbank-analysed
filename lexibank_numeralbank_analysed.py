@@ -69,6 +69,7 @@ class CustomLanguage(Language):
         })
     OneToThirty: float | None = None
     BaseInSource: str | None = None
+    GlossFileName: str | None = None
 
 
 def coverage(forms, concept_set):
@@ -382,6 +383,15 @@ class Dataset(BaseDataset):
             'data.glossed.checked.filtered.csv',
             dicts=True))
 
+        gloss_files = {}
+        for gloss in glosses.values():
+            language_id = gloss['Language_ID']
+            if (existing_gloss_file := gloss_files.get(language_id)):
+                # just a quick sanity check
+                assert(existing_gloss_file == gloss['FileName'])
+            else:
+                gloss_files[language_id] = gloss['FileName']
+
         base_errors = set()
         args.log.info('Processing %d selected languages', len(selected_languages))
         for language in selected_languages:
@@ -439,6 +449,7 @@ class Dataset(BaseDataset):
                 BaseComment=cmt,
                 Coverage=coverage_all.get(language_id, 0),
                 OneToThirty=coverage_one_to_thirty.get(language_id, 0),
+                GlossFileName=gloss_files.get(language_id) or '',
             )
 
         selected_language_ids = {lg[CLDF_ID] for lg in selected_languages}
